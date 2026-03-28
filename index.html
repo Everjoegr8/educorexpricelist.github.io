@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCoreX Commercial Quotation</title>
+    <style>
+        :root {
+            --bg: #f4f0e8;
+            --paper: #fffdf8;
+            --ink: #132238;
+            --muted: #566273;
+            --line: #d9d2c3;
+            --accent: #0f6c7b;
+            --accent-soft: #daf1ee;
+            --accent-strong: #0a4852;
+            --gold: #c28b2c;
+            --gold-soft: #f7ead2;
+            --danger-soft: #fdf0ec;
+            --shadow: 0 20px 60px rgba(19, 34, 56, 0.12);
+            --radius-xl: 28px;
+            --max: 1180px;
+            --font-display: "Sora", "Segoe UI", "Trebuchet MS", sans-serif;
+            --font-body: "Segoe UI", "Tahoma", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(194, 139, 44, 0.14), transparent 28%),
+                radial-gradient(circle at right 20%, rgba(15, 108, 123, 0.12), transparent 24%),
+                linear-gradient(180deg, #f8f4eb 0%, #f2eee6 100%);
+        }
+
+        a { color: var(--accent-strong); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .page-shell {
+            width: min(calc(100% - 32px), var(--max));
+            margin: 24px auto 60px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(140deg, rgba(255, 255, 255, 0.94), rgba(246, 251, 252, 0.92)),
+                linear-gradient(135deg, #faf7f1, #f1f7f9);
+            border: 1px solid rgba(15, 108, 123, 0.12);
+            border-radius: 32px;
+            box-shadow: var(--shadow);
+            padding: 42px 42px 28px;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 260px;
+            height: 260px;
+            top: -120px;
+            right: -60px;
+            background: radial-gradient(circle, rgba(15, 108, 123, 0.16), transparent 68%);
+        }
+
+        .hero::after {
+            width: 220px;
+            height: 220px;
+            left: -90px;
+            bottom: -120px;
+            background: radial-gradient(circle, rgba(194, 139, 44, 0.18), transparent 70%);
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-lockup { max-width: 760px; }
+
+        .brand-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px 10px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(19, 34, 56, 0.08);
+            box-shadow: 0 10px 24px rgba(19, 34, 56, 0.08);
+            min-height: 58px;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            flex: 0 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-mark::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 60%);
+            pointer-events: none;
+        }
+
+        .brand-mark-nicegene {
+            background: linear-gradient(135deg, #0f6c7b, #12a3a5);
+        }
+
+        .brand-mark-eratech {
+            background: linear-gradient(135deg, #c28b2c, #d9a943);
+        }
+
+        .brand-copy strong {
+            display: block;
+            font-size: 0.92rem;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-copy small {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.74rem;
+            line-height: 1.3;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(15, 108, 123, 0.08);
+            color: var(--accent-strong);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero h1 {
+            margin: 18px 0 10px;
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 4.4rem);
+            line-height: 0.95;
+            letter-spacing: -0.05em;
+            max-width: 9ch;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 700px;
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        .quote-meta {
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(19, 34, 56, 0.08);
+            border-radius: 22px;
+            padding: 22px;
+            backdrop-filter: blur(6px);
+        }
+
+        .quote-meta h2 {
+            margin: 0 0 18px;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            letter-spacing: -0.03em;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 0;
+            border-top: 1px dashed var(--line);
+            font-size: 0.95rem;
+        }
+
+        .meta-row:first-of-type { border-top: 0; padding-top: 0; }
+        .meta-label { color: var(--muted); }
+        .meta-value { font-weight: 700; text-align: right; }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 26px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .button {
+            appearance: none;
+            border: 0;
+            cursor: pointer;
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        .button:hover { transform: translateY(-1px); text-decoration: none; }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--accent), #0f8295);
+            color: #fff;
+            box-shadow: 0 14px 28px rgba(15, 108, 123, 0.22);
+        }
+
+        .button-secondary {
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--ink);
+            border: 1px solid rgba(19, 34, 56, 0.08);
+        }
+
+        .button-whatsapp {
+            background: linear-gradient(135deg, #1da851, #0f8f44);
+            color: #fff;
+            box-shadow: 0 14px 28px rgba(29, 168, 81, 0.22);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button-whatsapp svg {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 18px;
+        }
+
+        .contact-panel {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(19, 34, 56, 0.07);
+            border-radius: 22px;
+            padding: 18px;
+        }
+
+        .contact-card-primary {
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 246, 0.92)),
+                #fff;
+            box-shadow: 0 18px 40px rgba(19, 34, 56, 0.08);
+        }
+
+        .contact-card span {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.76rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .contact-card strong {
+            display: block;
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            letter-spacing: -0.03em;
+        }
+
+        .contact-card p {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .button-support {
+            background: rgba(19, 34, 56, 0.06);
+            color: var(--ink);
+            border: 1px solid rgba(19, 34, 56, 0.08);
+        }
+
+        .contact-footnote {
+            display: block;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .summary-grid,
+        .feature-grid,
+        .info-grid,
+        .mobile-grid,
+        .year-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .summary-grid {
+            margin-top: 24px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-card,
+        .feature-card,
+        .callout,
+        .pricing-card,
+        .year-card {
+            background: #fff;
+            border: 1px solid rgba(19, 34, 56, 0.08);
+            border-radius: 22px;
+            padding: 22px;
+        }
+
+        .summary-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .summary-card strong,
+        .pricing-card strong,
+        .year-card strong {
+            display: block;
+            font-family: var(--font-display);
+            letter-spacing: -0.05em;
+        }
+
+        .summary-card strong {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+        }
+
+        .summary-card small {
+            display: block;
+            margin-top: 10px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .section {
+            margin-top: 24px;
+            background: var(--paper);
+            border: 1px solid rgba(19, 34, 56, 0.07);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: end;
+            padding: 28px 30px 16px;
+            border-bottom: 1px solid rgba(19, 34, 56, 0.06);
+            background: linear-gradient(180deg, rgba(247, 234, 210, 0.46), rgba(255, 255, 255, 0));
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 2vw, 2rem);
+            letter-spacing: -0.04em;
+        }
+
+        .section-header p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        .section-body { padding: 28px 30px 34px; }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .pill {
+            background: var(--accent-soft);
+            color: var(--accent-strong);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .quote-highlight {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #123448, #102c3d);
+            color: #fff;
+            border-radius: 24px;
+            padding: 28px;
+        }
+
+        .quote-box span {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.78rem;
+            opacity: 0.78;
+            margin-bottom: 14px;
+        }
+
+        .quote-box strong {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            line-height: 0.95;
+        }
+
+        .quote-box p {
+            margin: 16px 0 0;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.7;
+        }
+
+        .quote-note {
+            background: var(--gold-soft);
+            border: 1px solid rgba(194, 139, 44, 0.2);
+            border-radius: 24px;
+            padding: 26px;
+        }
+
+        .quote-note h3,
+        .callout h3,
+        .pricing-card h3,
+        .feature-card h3 {
+            margin: 0 0 14px;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            letter-spacing: -0.03em;
+        }
+
+        .quote-note p,
+        .callout p,
+        .pricing-card p,
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid rgba(19, 34, 56, 0.08);
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        thead th {
+            background: #f6f3ec;
+            color: var(--ink);
+            text-align: left;
+            font-size: 0.84rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        th, td {
+            padding: 16px 18px;
+            border-bottom: 1px solid rgba(19, 34, 56, 0.07);
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td { border-bottom: 0; }
+        tbody td:last-child, thead th:last-child { text-align: right; white-space: nowrap; }
+
+        .feature-card ul,
+        .callout ul,
+        .pricing-card ul,
+        .year-card ul {
+            margin: 14px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .year-card {
+            background: linear-gradient(180deg, rgba(15, 108, 123, 0.05), rgba(255, 255, 255, 0.98));
+        }
+
+        .year-card strong { margin-top: 18px; font-size: 1.9rem; }
+
+        .pricing-card.featured {
+            background: linear-gradient(180deg, rgba(15, 108, 123, 0.07), #fff);
+            border-color: rgba(15, 108, 123, 0.2);
+        }
+
+        .pricing-label {
+            display: inline-block;
+            margin-bottom: 14px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(15, 108, 123, 0.1);
+            color: var(--accent-strong);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .pricing-card strong { margin: 12px 0 14px; font-size: 2rem; }
+
+        .callout {
+            background: linear-gradient(180deg, rgba(247, 234, 210, 0.45), rgba(255, 255, 255, 1));
+        }
+
+        .notice {
+            display: grid;
+            gap: 14px;
+            padding: 20px 22px;
+            border-radius: 22px;
+            background: var(--danger-soft);
+            border: 1px solid rgba(185, 89, 49, 0.14);
+        }
+
+        .notice strong {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+        }
+
+        .note-list,
+        .sources-list {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .footer-strip {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .footer-strip strong { color: var(--ink); }
+
+        @media (max-width: 1080px) {
+            .summary-grid,
+            .feature-grid,
+            .info-grid,
+            .mobile-grid,
+            .year-grid,
+            .quote-highlight {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .page-shell {
+                width: min(calc(100% - 18px), var(--max));
+                margin: 14px auto 110px;
+            }
+
+            .hero,
+            .section-header,
+            .section-body {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .hero-top,
+            .summary-grid,
+            .feature-grid,
+            .info-grid,
+            .mobile-grid,
+            .year-grid,
+            .quote-highlight,
+            .footer-strip,
+            .contact-panel {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
+
+            .hero-top { gap: 18px; }
+            .quote-meta { min-width: 0; }
+            .button { width: 100%; text-align: center; }
+            .brand-strip { gap: 10px; }
+            .brand-chip {
+                width: 100%;
+                justify-content: flex-start;
+                border-radius: 18px;
+            }
+            .meta-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .meta-value {
+                text-align: left;
+            }
+            .contact-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero {
+                padding-top: 22px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.85rem, 11vw, 2.8rem);
+                max-width: none;
+            }
+
+            .hero p,
+            .section-header p,
+            .quote-note p,
+            .feature-card p,
+            .callout p,
+            .pricing-card p {
+                font-size: 0.95rem;
+            }
+
+            .summary-card,
+            .feature-card,
+            .callout,
+            .pricing-card,
+            .year-card,
+            .contact-card,
+            .quote-meta {
+                padding: 18px;
+                border-radius: 18px;
+            }
+
+            .brand-mark {
+                width: 36px;
+                height: 36px;
+                border-radius: 12px;
+                font-size: 0.88rem;
+            }
+
+        }
+
+        @media print {
+            body { background: #fff; }
+            .page-shell { width: 100%; margin: 0; }
+            .hero, .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+            .hero-actions { display: none; }
+            a { color: inherit; text-decoration: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-top">
+                <div class="brand-lockup">
+                    <div class="brand-strip">
+                        <div class="brand-chip">
+                            <div class="brand-mark brand-mark-nicegene">NG</div>
+                            <div class="brand-copy">
+                                <strong>NICEGENE Technologies</strong>
+                                <small>Commercial presentation and delivery lead</small>
+                            </div>
+                        </div>
+                        <div class="brand-chip">
+                            <div class="brand-mark brand-mark-eratech">ER</div>
+                            <div class="brand-copy">
+                                <strong>ERATechnologiz &amp; Engineering Services</strong>
+                                <small>Technical support and engineering partner</small>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="eyebrow">Formal Commercial Quotation</span>
+                    <h1>EduCoreX School Management Platform</h1>
+                    <p>
+                        This quotation preserves the full scope of the EduCoreX commercial pricing sketch and presents it in a cleaner
+                        format for sharing, printing, PDF export, or direct hosting. It reflects the current web platform, recurring
+                        annual support, infrastructure expectations, and separate mobile app pricing options.
+                    </p>
+                </div>
+                <aside class="quote-meta">
+                    <h2>Quotation Snapshot</h2>
+                    <div class="meta-row">
+                        <span class="meta-label">Quotation Ref</span>
+                        <span class="meta-value">EDX-QTN-2026-03-28</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Prepared By</span>
+                        <span class="meta-value">NICEGENE Technologies<br>ERATechnologiz and Engineering Services</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Delivery Team</span>
+                        <span class="meta-value">10 Developers</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Prepared On</span>
+                        <span class="meta-value">March 28, 2026</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Delivery Type</span>
+                        <span class="meta-value">Web Platform + Optional Mobile</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Prepared For</span>
+                        <span class="meta-value">School Board / Management</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Validity</span>
+                        <span class="meta-value">30 Days</span>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="hero-actions">
+                <button class="button button-primary" onclick="window.print()">Print / Save As PDF</button>
+                <a class="button button-secondary" href="EDUCOREX_COMMERCIAL_PRICING_SKETCH.md">Open Markdown Source</a>
+            </div>
+
+            <div class="contact-panel">
+                <article class="contact-card contact-card-primary">
+                    <span>Primary Contact</span>
+                    <strong>NICEGENE Technologies</strong>
+                    <p>For quotation follow-up, commercial review, and project next steps.</p>
+                    <div class="contact-actions">
+                        <a class="button button-whatsapp" href="https://wa.me/2348029492720" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                                <path d="M19.11 17.38c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.66-1.56-1.94-.16-.28-.02-.43.12-.56.13-.12.28-.33.42-.5.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.47-.64-.48h-.55c-.19 0-.5.07-.76.35-.26.28-1 1-.99 2.43 0 1.43 1.04 2.81 1.19 3 .14.19 2.05 3.14 4.96 4.4.69.3 1.23.47 1.65.6.69.22 1.31.19 1.8.12.55-.08 1.66-.68 1.89-1.33.24-.66.24-1.22.16-1.33-.07-.12-.26-.19-.54-.33z"></path>
+                                <path d="M16.01 3.2c-7.05 0-12.78 5.73-12.78 12.78 0 2.24.58 4.42 1.68 6.34L3 29l6.84-1.79a12.74 12.74 0 0 0 6.17 1.58h.01c7.04 0 12.78-5.73 12.78-12.78S23.06 3.2 16.01 3.2zm0 23.45h-.01a10.62 10.62 0 0 1-5.42-1.49l-.39-.23-4.06 1.06 1.08-3.96-.25-.41a10.63 10.63 0 0 1-1.64-5.61c0-5.87 4.78-10.65 10.67-10.65 2.85 0 5.53 1.11 7.54 3.12a10.58 10.58 0 0 1 3.12 7.54c0 5.88-4.78 10.65-10.64 10.65z"></path>
+                            </svg>
+                            Chat NICEGENE on WhatsApp
+                        </a>
+                        <a class="button button-support" href="https://wa.me/2348102514461" target="_blank" rel="noopener">Technical Support Backup</a>
+                    </div>
+                    <small class="contact-footnote">Use the backup support contact only when the primary line is temporarily unavailable.</small>
+                </article>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span>Web Platform Value</span>
+                    <strong>N6,850,000</strong>
+                    <small>Recommended one-time project value for the current EduCoreX web platform scope.</small>
+                </article>
+                <article class="summary-card">
+                    <span>Annual Maintenance</span>
+                    <strong>N1,350,000</strong>
+                    <small>Separate yearly maintenance retainer for support, fixes, and stability work.</small>
+                </article>
+                <article class="summary-card">
+                    <span>Year 1 Total</span>
+                    <strong>N9.70M - N11.56M</strong>
+                    <small>Includes build, annual maintenance, hosting, and basic recurring operations.</small>
+                </article>
+                <article class="summary-card">
+                    <span>Mobile Options</span>
+                    <strong>N2M - N10M</strong>
+                    <small>From mobile-ready web access to full App Store and Play Store release.</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="executive-positioning">
+            <div class="section-header">
+                <div>
+                    <h2>1. Executive Positioning</h2>
+                    <p>
+                        EduCoreX is not a small school website. It is a custom school operations platform covering administration,
+                        academics, finance, discipline, inventory, assets, transcripts, and multi-user portal access.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="notice" style="margin-bottom:20px;">
+                    <strong>Scope Integrity</strong>
+                    <ul class="note-list">
+                        <li>This quotation is presented under NICEGENE Technologies.</li>
+                        <li>The EduCoreX platform scope and delivery value reflect the work of a 10-developer team.</li>
+                        <li>All pricing, scope, maintenance, and mobile options from the source sketch have been preserved here.</li>
+                    </ul>
+                </div>
+                <ul class="pill-row">
+                    <li class="pill">Super Admin Controls</li>
+                    <li class="pill">Staff Portal</li>
+                    <li class="pill">Student Portal</li>
+                    <li class="pill">Parent Portal</li>
+                    <li class="pill">Applicant Portal</li>
+                    <li class="pill">Admissions Workflow</li>
+                    <li class="pill">Lesson Plans and Notes</li>
+                    <li class="pill">Discipline Committee Workflow</li>
+                    <li class="pill">Wallet and Bursary</li>
+                    <li class="pill">Inventory and Assets</li>
+                    <li class="pill">Transcripts</li>
+                    <li class="pill">Boarding Support Roles</li>
+                    <li class="pill">Feature Toggles</li>
+                    <li class="pill">Role Restrictions</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="quotation-summary">
+            <div class="section-header">
+                <div>
+                    <h2>2. Recommended Project Value</h2>
+                    <p>
+                        This is the recommended client-facing commercial position for the current EduCoreX build.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="quote-highlight">
+                    <article class="quote-box">
+                        <span>Recommended One-Time Project Price</span>
+                        <strong>N6,850,000</strong>
+                        <p>
+                            Safe presentation range: <strong>N6,000,000 to N7,000,000</strong>. This is a conservative local-market
+                            valuation for the actual breadth of the platform.
+                        </p>
+                    </article>
+                    <article class="quote-note">
+                        <h3>Commercial Position</h3>
+                        <p>
+                            Present EduCoreX as a school operations system, not as a basic portal. The price reflects custom workflow
+                            mapping, multi-role permissions, finance-sensitive processes, reporting, testing, deployment readiness,
+                            and long-term maintainability.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="cost-breakdown">
+            <div class="section-header">
+                <div>
+                    <h2>3. What Makes Up the N6.85M</h2>
+                    <p>
+                        The commercial value is split below in a way that helps a client understand where the cost is coming from.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cost Item</th>
+                                <th>Description</th>
+                                <th>Value (NGN)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Product discovery and workflow mapping</td><td>Requirement review, school-process mapping, admin and user journeys, boarding workflow interpretation.</td><td>450,000</td></tr>
+                            <tr><td>UI/UX, structure, and branded school experience</td><td>Login flows, dashboards, role-specific workspace, portal views, lesson-plan form structure.</td><td>550,000</td></tr>
+                            <tr><td>Core platform architecture</td><td>Authentication, roles, permissions, school context, academic-year awareness, dashboard logic.</td><td>900,000</td></tr>
+                            <tr><td>Admissions and student lifecycle</td><td>Applicant workflow, registration rules, parent linking, graduated and expelled state handling.</td><td>650,000</td></tr>
+                            <tr><td>Academic operations</td><td>Classes, sections, subjects, teacher access, lesson plans, lesson notes, class-group workflow.</td><td>850,000</td></tr>
+                            <tr><td>Staff, parent, and student portals</td><td>Staff records, child visibility, one-time reports, wallet visibility, activity monitoring.</td><td>800,000</td></tr>
+                            <tr><td>Discipline management</td><td>Committee setup, teacher reporting, case list, audit log, hearing, appeal, punishment, parent and expulsion reports.</td><td>700,000</td></tr>
+                            <tr><td>Wallet, bursary, and finance trail</td><td>Wallet funding, refund workflow, approval trail, outlet wallet tender, bursary operations.</td><td>650,000</td></tr>
+                            <tr><td>Inventory, suppliers, outlets, and assets</td><td>Supplier tracking, item receive and sell, school outlets, stock handoff, asset maintenance structure.</td><td>700,000</td></tr>
+                            <tr><td>Transcript, reporting, testing, deployment support, and documentation</td><td>Transcript flow, smoke tests, setup manual, showcase seeding, presentation readiness.</td><td>600,000</td></tr>
+                            <tr><td><strong>Total</strong></td><td><strong>Recommended project value</strong></td><td><strong>6,850,000</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="scope-evidence">
+            <div class="section-header">
+                <div>
+                    <h2>4. Commercial Justification by Real Scope</h2>
+                    <p>
+                        These are real components already visible in the current EduCoreX build, manual, and presentation setup.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Portal and User Layer</h3>
+                        <ul>
+                            <li>Staff portal</li>
+                            <li>Student portal</li>
+                            <li>Parent portal</li>
+                            <li>Prospective student portal</li>
+                            <li>Super Admin school manager</li>
+                            <li>Feature toggles by school</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Academic and School Workflows</h3>
+                        <ul>
+                            <li>Primary and secondary structure</li>
+                            <li>Lesson plans with structured template</li>
+                            <li>Optional lesson-plan attachment upload</li>
+                            <li>Teacher access restrictions</li>
+                            <li>Applicant to admission workflow</li>
+                            <li>Transcript workflow</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Operations and Control</h3>
+                        <ul>
+                            <li>Discipline case reporting by teachers</li>
+                            <li>Committee assignments and roles</li>
+                            <li>Hearing and appeal flow</li>
+                            <li>Wallet funding and refund requests</li>
+                            <li>Outlet sales with wallet tender</li>
+                            <li>Inventory, suppliers, assets, and maintenance</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="internal-cost-basis">
+            <div class="section-header">
+                <div>
+                    <h2>5. Internal Cost Basis</h2>
+                    <p>
+                        This section explains the project value from the delivery side, including time, tools, data, and operating effort.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="info-grid">
+                    <article class="callout">
+                        <h3>5.1 Time and Delivery Effort</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Internal Cost Driver</th><th>Estimate (NGN)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Product planning, meetings, and process analysis</td><td>350,000 - 550,000</td></tr>
+                                    <tr><td>Backend engineering and database work</td><td>1,900,000 - 2,400,000</td></tr>
+                                    <tr><td>Frontend/dashboard and portal implementation</td><td>900,000 - 1,300,000</td></tr>
+                                    <tr><td>QA, bug-fixing, smoke tests, and UAT support</td><td>350,000 - 650,000</td></tr>
+                                    <tr><td>Deployment packaging, seeding, demo prep, and documentation</td><td>250,000 - 450,000</td></tr>
+                                    <tr><td><strong>Estimated time-value subtotal</strong></td><td><strong>3,750,000 - 5,350,000</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="callout">
+                        <h3>5.2 Development Resources and Running Inputs</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Resource</th><th>Estimate (NGN)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Developer internet and data</td><td>216,000 - 630,000</td></tr>
+                                    <tr><td>Power, inverter, fuel, and workstation running cost</td><td>180,000 - 450,000</td></tr>
+                                    <tr><td>Dev, demo hosting, staging servers, and backups</td><td>120,000 - 600,000</td></tr>
+                                    <tr><td>Domain, SSL, business email, and misc. delivery tools</td><td>80,000 - 250,000</td></tr>
+                                    <tr><td>Presentation, training, onboarding, and support logistics</td><td>100,000 - 250,000</td></tr>
+                                    <tr><td><strong>Estimated resource subtotal</strong></td><td><strong>696,000 - 2,180,000</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="callout">
+                        <h3>5.3 Combined Internal Cost Reality</h3>
+                        <p>Estimated internal delivery cost basis:</p>
+                        <strong style="display:block;margin-top:18px;font-family:var(--font-display);font-size:2rem;letter-spacing:-0.05em;">N4,446,000 - N7,530,000</strong>
+                        <p style="margin-top:16px;">
+                            That is why a commercial project value of <strong>N6.0M to N7.0M</strong> is defendable for this scope.
+                        </p>
+                        <p style="margin-top:16px;">
+                            This estimate assumes a coordinated 10-developer delivery team under NICEGENE Technologies,
+                            rather than a one-person implementation.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="annual-maintenance">
+            <div class="section-header">
+                <div>
+                    <h2>6. Annual Maintenance and Recurring Charges</h2>
+                    <p>
+                        Maintenance should be presented separately from the original build cost so ownership stays transparent.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="quote-highlight">
+                    <article class="quote-box">
+                        <span>Recommended Annual Maintenance</span>
+                        <strong>N1,350,000</strong>
+                        <p>
+                            Range: <strong>N1,200,000 to N1,700,000 per year</strong>. This covers bug fixes, security updates,
+                            preventive hardening against common hacking attempts, backup checks, user support, and small workflow adjustments.
+                        </p>
+                    </article>
+                    <article class="quote-note">
+                        <h3>Hosting and Operations</h3>
+                        <p>
+                            Suggested live hosting band for a serious school deployment:
+                            <strong>N94,500 to N167,500 per month</strong>,
+                            which is about <strong>N1,134,000 to N2,010,000 per year</strong>.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="table-wrap" style="margin-top:20px;">
+                    <table>
+                        <thead>
+                            <tr><th>Recurring Item</th><th>Annual Figure (NGN)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Software maintenance and support</td><td>1,350,000</td></tr>
+                            <tr><td>Hosting and infrastructure management</td><td>1,134,000 - 2,010,000</td></tr>
+                            <tr><td>Security hardening, backup oversight, and cloud protection operations</td><td>250,000 - 850,000</td></tr>
+                            <tr><td>Optional SMS, email credits, and monitoring</td><td>120,000 - 500,000</td></tr>
+                            <tr><td><strong>Likely annual recurring turnover per school</strong></td><td><strong>2,854,000 - 4,710,000</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="notice" style="margin-top:20px;">
+                    <strong>Security and resilience work included around maintenance</strong>
+                    <ul class="note-list">
+                        <li>Security updates and vulnerability patching</li>
+                        <li>Preventive hardening against common hacking attempts</li>
+                        <li>Database backup oversight and restore readiness</li>
+                        <li>Cloud security review and infrastructure checkups</li>
+                        <li>Access review, permission cleanup, and admin safety checks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="turnover-view">
+            <div class="section-header">
+                <div>
+                    <h2>7. Year 1 and Later-Year Turnover View</h2>
+                    <p>
+                        This is useful when the client wants to understand both the immediate contract value and the annual renewal picture.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="year-grid">
+                    <article class="year-card">
+                        <h3>7.1 Year 1</h3>
+                        <ul>
+                            <li>One-time platform build/license: N6,850,000</li>
+                            <li>Annual maintenance: N1,350,000</li>
+                            <li>Hosting/infrastructure: N1,134,000 - N2,010,000</li>
+                            <li>Security, backup, and cloud protection operations: N250,000 - N850,000</li>
+                            <li>Optional SMS/email ops: N120,000 - N500,000</li>
+                        </ul>
+                        <strong>N9.70M - N11.56M</strong>
+                    </article>
+                    <article class="year-card">
+                        <h3>7.2 Year 2 and Beyond</h3>
+                        <ul>
+                            <li>Annual maintenance: N1,350,000</li>
+                            <li>Hosting/infrastructure: N1,134,000 - N2,010,000</li>
+                            <li>Security, backup, and cloud protection operations: N250,000 - N850,000</li>
+                            <li>Optional SMS/email ops: N120,000 - N500,000</li>
+                            <li>Optional upgrades/new modules: N500,000 - N2,000,000</li>
+                        </ul>
+                        <strong>N3.10M - N6.71M</strong>
+                    </article>
+                    <article class="year-card">
+                        <h3>Suggested Client-Facing Wording</h3>
+                        <p>
+                            EduCoreX is priced as a full institutional operations platform, not a basic school portal. The one-time
+                            deployment value is N6.85 million, covering admissions, portals, lesson plans, discipline workflow,
+                            wallet and bursary operations, inventory, assets, transcripts, and super-admin control tools. Annual
+                            maintenance, security updates, database backup oversight, and infrastructure protection are billed separately
+                            to keep ownership transparent.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="mobile-pricing">
+            <div class="section-header">
+                <div>
+                    <h2>8. Mobile App Pricing</h2>
+                    <p>
+                        Mobile should be quoted separately from the web platform. The options below preserve the same commercial structure
+                        already prepared in the markdown sketch.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="mobile-grid">
+                    <article class="pricing-card">
+                        <span class="pricing-label">Option 1</span>
+                        <h3>Website-Only Mobile Experience</h3>
+                        <strong>N2M - N4M</strong>
+                        <p>Best for fast rollout and lower budget.</p>
+                        <ul>
+                            <li>Responsive mobile web optimization</li>
+                            <li>Installable PWA or browser experience</li>
+                            <li>No full native app-store release</li>
+                            <li>Mobile access through the school website</li>
+                        </ul>
+                    </article>
+
+                    <article class="pricing-card featured">
+                        <span class="pricing-label">Option 2</span>
+                        <h3>Cross-Platform Mobile App</h3>
+                        <strong>N4.5M - N6.5M</strong>
+                        <p>Good middle ground for Android and iPhone from one codebase.</p>
+                        <ul>
+                            <li>Cross-platform mobile app build</li>
+                            <li>Parent, student, staff, and optional applicant login</li>
+                            <li>Push notifications</li>
+                            <li>Wallet, reports, and portal access</li>
+                            <li>API integration with EduCoreX backend</li>
+                        </ul>
+                    </article>
+
+                    <article class="pricing-card">
+                        <span class="pricing-label">Option 3</span>
+                        <h3>Full Mobile App with Store Launch</h3>
+                        <strong>N6M - N10M</strong>
+                        <p>Best fit if the client wants a complete public mobile rollout.</p>
+                        <ul>
+                            <li>Production release hardening</li>
+                            <li>App icons, splash, build signing, and QA</li>
+                            <li>Google Play submission</li>
+                            <li>Apple App Store submission</li>
+                            <li>Launch support and post-release fixes</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="table-wrap" style="margin-top:20px;">
+                    <table>
+                        <thead>
+                            <tr><th>Mobile Offer</th><th>Price (NGN)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Mobile-ready website / PWA only</td><td>2,000,000 - 4,000,000</td></tr>
+                            <tr><td>Cross-platform app, no store-launch management bundle</td><td>4,500,000 - 6,500,000</td></tr>
+                            <tr><td>Cross-platform app with store launch and production support</td><td>6,000,000 - 10,000,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="commercial-position">
+            <div class="section-header">
+                <div>
+                    <h2>9. Recommended Final Commercial Position</h2>
+                    <p>
+                        If you want one clean offer in the room, use this exact summary.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>EduCoreX Web Platform</h3>
+                        <strong style="display:block;margin-top:18px;font-family:var(--font-display);font-size:2rem;letter-spacing:-0.05em;">N6,850,000</strong>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Annual Maintenance</h3>
+                        <strong style="display:block;margin-top:18px;font-family:var(--font-display);font-size:2rem;letter-spacing:-0.05em;">N1,350,000</strong>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Mobile Expansion</h3>
+                        <strong style="display:block;margin-top:18px;font-family:var(--font-display);font-size:2rem;letter-spacing:-0.05em;">N2M - N10M</strong>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="notes-and-sources">
+            <div class="section-header">
+                <div>
+                    <h2>10. Notes, Store Fees, and Source Anchors</h2>
+                    <p>
+                        The content below keeps the quotation grounded in recognizable market references.
+                    </p>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="notice">
+                    <strong>Important note</strong>
+                    <ul class="note-list">
+                        <li>This is a presentation-ready commercial pricing sketch turned into a formal quotation format.</li>
+                        <li>It is not a tax invoice or audited expense statement.</li>
+                        <li>Where you have real receipts for data, hosting, transport, power, design, or subcontracting, replace the estimates with actual numbers before final submission.</li>
+                        <li>Apple Developer Program is billed yearly, while Google Play Console registration is typically a one-time fee.</li>
+                        <li>This proposal also assumes continued security update work, hacking-risk reduction, backup discipline, and cloud protection oversight after deployment.</li>
+                    </ul>
+                </div>
+
+                <div class="info-grid" style="margin-top:20px;">
+                    <article class="callout">
+                        <h3>Store Publishing Costs</h3>
+                        <ul>
+                            <li>Apple Developer Program: $99/year</li>
+                            <li>Google Play Console: $25 one-time</li>
+                            <li>Naira value depends on exchange rate at payment time</li>
+                        </ul>
+                    </article>
+                    <article class="callout" style="grid-column: span 2;">
+                        <h3>Source Notes</h3>
+                        <ul class="sources-list">
+                            <li><a href="https://developer.apple.com/support/compare-memberships/" target="_blank" rel="noopener">Apple Developer Program</a></li>
+                            <li><a href="https://support.google.com/googleplay/android-developer/answer/6112435" target="_blank" rel="noopener">Google Play Console fee</a></li>
+                            <li><a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener">DigitalOcean Droplet pricing</a></li>
+                            <li><a href="https://www.whogohost.com/host/store/cpanel-cloud-hosting" target="_blank" rel="noopener">GO54 / WhoGoHost cloud hosting pricing</a></li>
+                            <li><a href="https://www.mtn.ng/data-plans-overview/" target="_blank" rel="noopener">MTN Nigeria data plans overview</a></li>
+                            <li><a href="https://clutch.co/developers/pricing" target="_blank" rel="noopener">Clutch software development pricing guide</a></li>
+                            <li><a href="https://www.thedroidsonroids.com/blog/mobile-app-development-cost" target="_blank" rel="noopener">Droids On Roids mobile app cost guide</a></li>
+                            <li><a href="https://sunbytes.io/blog/software-development/cost-of-developing-custom-software/" target="_blank" rel="noopener">Sunbytes custom software cost guide</a></li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="footer-strip">
+                    <div><strong>Prepared With Scope Integrity:</strong> The information from the pricing sketch has been preserved in this HTML version.</div>
+                    <div><strong>Presented By:</strong> NICEGENE Technologies and ERATechnologiz and Engineering Services, 10-developer delivery team.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
